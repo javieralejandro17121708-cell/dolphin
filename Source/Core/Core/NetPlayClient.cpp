@@ -906,8 +906,8 @@ void NetPlayClient::OnStartGame(NetPacket& packet)
     packet >> m_net_settings.defer_efb_copies;
     packet >> m_net_settings.efb_access_tile_size;
     packet >> m_net_settings.efb_access_defer_invalidation;
-    packet >> m_net_settings.savedata_load;
-    packet >> m_net_settings.savedata_write;
+    packet >> m_net_settings.savedata_load = true;
+    packet >> m_net_settings.savedata_write = true;
     packet >> m_net_settings.savedata_sync_all_wii;
     if (!m_net_settings.savedata_load)
     {
