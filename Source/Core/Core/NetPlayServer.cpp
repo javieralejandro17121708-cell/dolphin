@@ -1682,8 +1682,10 @@ bool NetPlayServer::StartGame()
   spac << m_settings.defer_efb_copies;
   spac << m_settings.efb_access_tile_size;
   spac << m_settings.efb_access_defer_invalidation;
-  spac << m_settings.savedata_load = true;
-  spac << m_settings.savedata_write = true;
+  m_settings.savedata_load = true;
+  m_settings.savedata_write = true;
+  spac << m_settings.savedata_load;
+  spac << m_settings.savedata_write;
   spac << m_settings.savedata_sync_all_wii;
   spac << m_settings.strict_settings_sync;
   spac << initial_rtc;
