@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Liberar espacio en disco
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk/* /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
           sudo apt-get clean
 
       - name: Descargar código y submódulos
@@ -19,11 +19,19 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Configurar Java 17
+      - name: Configurar Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+
+      - name: Aceptar licencias e instalar NDK 30.0.15729638
+        env:
+          SDK: /usr/local/lib/android/sdk
+        run: |
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses > /dev/null
+          "$SDKMANAGER" --sdk_root="$SDK" "ndk;30.0.15729638"
 
       - name: Compilar APK debug
         working-directory: Source/Android
