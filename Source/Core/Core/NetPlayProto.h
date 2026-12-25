@@ -116,8 +116,8 @@ struct NetSettings
   int efb_access_tile_size = 0;
   bool efb_access_defer_invalidation = false;
 
-  bool savedata_load = false;
-  bool savedata_write = false;
+  bool savedata_load = true;
+  bool savedata_write = true;
   bool savedata_sync_all_wii = false;
 
   bool strict_settings_sync = false;
